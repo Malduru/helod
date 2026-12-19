@@ -2,7 +2,7 @@ task.defer(function()
 	pcall(function()
 		game:GetService("StarterGui"):SetCore("SendNotification", {
 			Title = "MADE By Memetfaki2",
-			Text = "Murder Mystery 2 yükleniyor...",
+			Text = "torpil",
 			Icon = "rbxassetid://104576758791550",
 			Duration = 3,
 		})
@@ -1036,10 +1036,10 @@ do
 	WindUI:Popup({
 		Title = "Naber!",
 		Icon = "circle-alert",
-		Content = "TikTok profilini ziyaret etmek ister misin?",
+		Content = "Beni seviyor musun?",
 		Buttons = {
 			{
-				Title = "TikTok bağlantısını kopyala",
+				Title = "Evet",
 				Icon = "arrow-right",
 				Variant = "Primary",
 				Callback = function()
@@ -1053,7 +1053,7 @@ do
 				end,
 			},
 			{
-				Title = "Şimdi değil",
+				Title = "Hayır",
 				Icon = "x",
 				Variant = "Secondary",
 				Callback = function()
