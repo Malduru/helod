@@ -1119,6 +1119,8 @@ do
 
 		local discordTab = v13:Tab({ Title = "Discord", Icon = "messages-square" })
 		budgetYield()
+		local tiktokTab = v13:Tab({ Title = "TikTok", Icon = "music-2" })
+		budgetYield()
 		local compatTab = v13:Tab({ Title = "UNC / sUNC", Icon = "badge-check" })
 		budgetYield()
 		local visualsTab = Window:Tab({ Title = "Visuals", Icon = "eye" })
@@ -1146,6 +1148,7 @@ do
 			Messages = v11,
 			Panel = v12,
 			Discord = discordTab,
+			TikTok = tiktokTab,
 			Compatibility = compatTab,
 			Donate = donateTab,
 			Visuals = visualsTab,
@@ -1170,6 +1173,27 @@ do
 
 	Tabs = fn20()
 	game:GetService("RunService").Heartbeat:Wait()
+
+	local tiktokUrl = "https://www.tiktok.com/@memetfaki2"
+
+	Tabs.TikTok:Paragraph({
+		Title = "TikTok Profili",
+		Desc = "Profil: @memetfaki2\n" .. tiktokUrl,
+		Image = "music-2",
+		ImageSize = 42,
+	})
+
+	Tabs.TikTok:Button({
+		Title = "TikTok Bağlantısını Kopyala",
+		Icon = "copy",
+		Callback = function()
+			if FoxnameCopyToClipboard(tiktokUrl) then
+				WindUI:Notify({ Title = "TikTok", Content = "Profil bağlantısı kopyalandı.", Icon = "check", Duration = 2 })
+			else
+				WindUI:Notify({ Title = "TikTok", Content = tiktokUrl, Icon = "link", Duration = 4 })
+			end
+		end,
+	})
 
 	local HttpService2 = game:GetService("HttpService")
 	local str2 = "v8ZPq4y2nD"
@@ -20298,6 +20322,69 @@ do
 		Step = 1,
 		Callback = function(arg)
 			Hub.AvoidMurderer.distance = math.clamp(tonumber(arg) or 35, 10, 150)
+		end,
+	})
+
+	Tabs.Misc:Section({ Title = "Performans", TextXAlignment = "Center", TextSize = 17, Opened = true })
+
+	Hub.FPSCounter = { enabled = false, connection = nil, gui = nil, label = nil }
+
+	Tabs.Misc:Toggle({
+		Title = "FPS Göstergesini Aç (Sağ Üst)",
+		Desc = "Anlık kare hızını ekranın sağ üst köşesinde gösterir.",
+		Flag = "Misc_ShowFPS",
+		Default = false,
+		Callback = function(enabled)
+			local fpsCounter = Hub.FPSCounter
+			fpsCounter.enabled = enabled == true
+			if fpsCounter.connection then
+				fpsCounter.connection:Disconnect()
+				fpsCounter.connection = nil
+			end
+			if fpsCounter.gui then
+				fpsCounter.gui:Destroy()
+				fpsCounter.gui = nil
+				fpsCounter.label = nil
+			end
+			if not fpsCounter.enabled then return end
+
+			local playerGui = game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
+			local screenGui = Instance.new("ScreenGui")
+			screenGui.Name = "MM2_FPSCounter"
+			screenGui.ResetOnSpawn = false
+			screenGui.DisplayOrder = 100
+			screenGui.Parent = playerGui
+
+			local label = Instance.new("TextLabel")
+			label.Name = "FPSLabel"
+			label.AnchorPoint = Vector2.new(1, 0)
+			label.Position = UDim2.new(1, -16, 0, 16)
+			label.Size = UDim2.fromOffset(112, 34)
+			label.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
+			label.BackgroundTransparency = 0.2
+			label.BorderSizePixel = 0
+			label.Font = Enum.Font.GothamBold
+			label.Text = "FPS: --"
+			label.TextColor3 = Color3.fromRGB(255, 255, 255)
+			label.TextSize = 15
+			label.Parent = screenGui
+
+			local corner = Instance.new("UICorner")
+			corner.CornerRadius = UDim.new(0, 7)
+			corner.Parent = label
+			fpsCounter.gui = screenGui
+			fpsCounter.label = label
+
+			local elapsed, frames = 0, 0
+			fpsCounter.connection = game:GetService("RunService").RenderStepped:Connect(function(deltaTime)
+				elapsed += deltaTime
+				frames += 1
+				if elapsed >= 0.5 then
+					local fps = math.floor(frames / elapsed + 0.5)
+					if fpsCounter.label then fpsCounter.label.Text = "FPS: " .. tostring(fps) end
+					elapsed, frames = 0, 0
+				end
+			end)
 		end,
 	})
 
