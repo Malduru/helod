@@ -1,10 +1,10 @@
 task.defer(function()
 	pcall(function()
 		game:GetService("StarterGui"):SetCore("SendNotification", {
-			Title = "Foxname",
-			Text = "Script is loading. This may take a few seconds...",
-			Icon = "rbxassetid://133245078123989",
-			Duration = 5,
+			Title = "MADE By Memetfaki2",
+			Text = "Murder Mystery 2 yükleniyor...",
+			Icon = "rbxassetid://104576758791550",
+			Duration = 3,
 		})
 	end)
 end)
@@ -1034,26 +1034,26 @@ do
 	end
 
 	WindUI:Popup({
-		Title = "Before we start",
+		Title = "Naber!",
 		Icon = "circle-alert",
-		Content = "Would you like to join our Discord server? I believe you'll have a lot of fun!",
+		Content = "TikTok profilini ziyaret etmek ister misin?",
 		Buttons = {
 			{
-				Title = "Yeah sure",
+				Title = "TikTok bağlantısını kopyala",
 				Icon = "arrow-right",
 				Variant = "Primary",
 				Callback = function()
-					FoxnameCopyToClipboard("https://discord.gg/v8ZPq4y2nD")
+					FoxnameCopyToClipboard("https://www.tiktok.com/@memetfaki2")
 
 					WindUI:Notify({
-						Title = "Success",
-						Content = "Discord invite link copied to your clipboard paste it on your browser",
+						Title = "TikTok",
+						Content = "Profil bağlantısı panoya kopyalandı.",
 						Duration = 2.5,
 					})
 				end,
 			},
 			{
-				Title = "No fuck off",
+				Title = "Şimdi değil",
 				Icon = "x",
 				Variant = "Secondary",
 				Callback = function()
