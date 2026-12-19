@@ -1123,6 +1123,8 @@ do
 		budgetYield()
 		local compatTab = v13:Tab({ Title = "UNC / sUNC", Icon = "badge-check" })
 		budgetYield()
+		local kromTab = Window:Tab({ Title = "Krom", Icon = "message-circle" })
+		budgetYield()
 		local visualsTab = Window:Tab({ Title = "Visuals", Icon = "eye" })
 		budgetYield()
 		local crosshairTab = Window:Tab({ Title = "Crosshair", Icon = "crosshair" })
@@ -1150,6 +1152,7 @@ do
 			Discord = discordTab,
 			TikTok = tiktokTab,
 			Compatibility = compatTab,
+			Krom = kromTab,
 			Donate = donateTab,
 			Visuals = visualsTab,
 			Crosshair = crosshairTab,
@@ -1192,6 +1195,59 @@ do
 			else
 				WindUI:Notify({ Title = "TikTok", Content = tiktokUrl, Icon = "link", Duration = 4 })
 			end
+		end,
+	})
+
+
+	Tabs.Krom:Button({
+		Title = "Mesaj Gönder",
+		Icon = "send",
+		Callback = function()
+			local ok, err = pcall(function()
+				local textChatService = game:GetService("TextChatService")
+				local channels = textChatService:FindFirstChild("TextChannels")
+				local channel = channels and (channels:FindFirstChild("RBXGeneral") or channels:FindFirstChildWhichIsA("TextChannel"))
+				if not channel then error("Sohbet kanalı bulunamadı.") end
+				channel:SendAsync("memetfaki2 babamız")
+			end)
+			WindUI:Notify({ Title = "Krom", Content = ok and "Mesaj sohbete gönderildi." or ("Gönderilemedi: " .. tostring(err)), Icon = ok and "check" or "alert-circle", Duration = 3 })
+		end,
+	})
+
+	local kromAutoRoleAnnounceEnabled = false
+	local function kromSendRoleName(roleName, label)
+		local ok, err = pcall(function()
+			local getter = genv.FOXNAME_GET_ESP_ROLE_PLAYER
+			if type(getter) ~= "function" then error("Rol bilgisi henüz hazır değil.") end
+			local targetPlayer = getter(roleName)
+			if not targetPlayer or not targetPlayer.Parent then error(label .. " bulunamadı.") end
+			local textChatService = game:GetService("TextChatService")
+			local channels = textChatService:FindFirstChild("TextChannels")
+			local channel = channels and (channels:FindFirstChild("RBXGeneral") or channels:FindFirstChildWhichIsA("TextChannel"))
+			if not channel then error("Sohbet kanalı bulunamadı.") end
+			channel:SendAsync(label .. ": " .. targetPlayer.Name)
+		end)
+		WindUI:Notify({ Title = "Krom", Content = ok and (label .. " adı sohbete gönderildi.") or ("Gönderilemedi: " .. tostring(err)), Icon = ok and "check" or "alert-circle", Duration = 3 })
+	end
+
+	Tabs.Krom:Button({
+		Title = "Sheriff Adını Gönder",
+		Icon = "shield",
+		Callback = function() kromSendRoleName("Sheriff", "Sheriff") end,
+	})
+	Tabs.Krom:Button({
+		Title = "Murderer Adını Gönder",
+		Icon = "skull",
+		Callback = function() kromSendRoleName("Murderer", "Murderer") end,
+	})
+	Tabs.Krom:Toggle({
+		Title = "Tur Başında Rolleri Duyur",
+		Desc = "Her tur başladığında Murderer ve Sheriff adlarını bir kez sohbete gönderir.",
+		Flag = "Krom_AutoRoundRoleAnnouncement",
+		Default = false,
+		Callback = function(value)
+			kromAutoRoleAnnounceEnabled = value == true
+			if type(Hub) == "table" then Hub.KromAutoRoleAnnounceEnabled = kromAutoRoleAnnounceEnabled end
 		end,
 	})
 
@@ -1506,6 +1562,10 @@ end
 local Hub
 
 Hub = {
+	KromAutoRoleAnnounceEnabled = kromAutoRoleAnnounceEnabled,
+	KromAutoRoleAnnounceGeneration = 0,
+	KromAutoRoleAnnounceSentGeneration = nil,
+	KromAutoRoleAnnounceTimerTriggered = false,
 	PlayerESP = false,
 	PlayerESPStyle = "Filled",
 	LineESP = false,
@@ -10391,6 +10451,38 @@ do
 		return "Innocent"
 	end
 
+
+	genv.FOXNAME_GET_ESP_ROLE_PLAYER = function(roleName)
+		if roleName ~= "Murderer" and roleName ~= "Sheriff" then return nil end
+		if fn28(localPlayer) == roleName and localPlayer.Character then return localPlayer end
+		return fn29(roleName)
+	end
+
+	Hub.KromSendRoundRoleAnnouncement = function()
+		if not Hub.KromAutoRoleAnnounceEnabled then return end
+		Hub.KromAutoRoleAnnounceGeneration += 1
+		local generation = Hub.KromAutoRoleAnnounceGeneration
+		task.spawn(function()
+			for attempt = 1, 40 do
+				if not Hub.KromAutoRoleAnnounceEnabled or generation ~= Hub.KromAutoRoleAnnounceGeneration then return end
+				local getter = genv.FOXNAME_GET_ESP_ROLE_PLAYER
+				local murderer = type(getter) == "function" and getter("Murderer") or nil
+				local sheriff = type(getter) == "function" and getter("Sheriff") or nil
+				if murderer and murderer.Parent and sheriff and sheriff.Parent then
+					if Hub.KromAutoRoleAnnounceSentGeneration == generation then return end
+					local textChatService = game:GetService("TextChatService")
+					local channels = textChatService:FindFirstChild("TextChannels")
+					local channel = channels and (channels:FindFirstChild("RBXGeneral") or channels:FindFirstChildWhichIsA("TextChannel"))
+					if not channel then return end
+					local ok = pcall(function() channel:SendAsync("Murderer: " .. murderer.Name .. " | Sheriff: " .. sheriff.Name) end)
+					if ok then Hub.KromAutoRoleAnnounceSentGeneration = generation end
+					return
+				end
+				task.wait(0.5)
+			end
+		end)
+	end
+
 	Hub.CoinFarm.flingMurderer = function()
 		local v9 = fn30()
 		if not v9 or v9 == localPlayer then
@@ -10697,6 +10789,7 @@ do
 				Hub.RoundState.active = true
 				Hub.RoundState.coinsReady = false
 				Hub.RoundState.startedAt = os.clock()
+				Hub.KromAutoRoleAnnounceTimerTriggered = false
 				Hub.CoinFarm.OnRoundStarted()
 				task.defer(updateRoundTimer)
 			end))
@@ -10708,6 +10801,10 @@ do
 			trackConn(coinsStarted.OnClientEvent:Connect(function(arg)
 				Hub.RoundState.coinsReady = Hub.RoundState.active and type(arg) == "table" and (arg.Coin ~= nil or arg.Candy ~= nil)
 				Hub.CoinFarm.OnCoinsStarted(arg)
+				if Hub.RoundState.active and Hub.KromAutoRoleAnnounceEnabled and Hub.KromAutoRoleAnnounceTimerTriggered ~= true and type(Hub.KromSendRoundRoleAnnouncement) == "function" then
+					Hub.KromAutoRoleAnnounceTimerTriggered = true
+					Hub.KromSendRoundRoleAnnouncement()
+				end
 			end))
 		end
 
