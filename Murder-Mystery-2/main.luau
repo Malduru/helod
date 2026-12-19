@@ -7971,10 +7971,10 @@ Hub.CoinFarm.ApplyResume = function()
 	local v8
 
 	if type(foxnameCoinFarmResume) ~= "table" and type(isfile) == "function" and type(readfile) == "function" then
-		local ok, result = pcall(isfile, "Foxname_MM2/coin_farm_resume.json")
+		local ok, result = pcall(isfile, "tiktok_memetfaki2/coin_farm_resume.json")
 
 		if ok and result then
-			local ok2, result2 = pcall(readfile, "Foxname_MM2/coin_farm_resume.json")
+			local ok2, result2 = pcall(readfile, "tiktok_memetfaki2/coin_farm_resume.json")
 			local ok3, result3 = pcall(HttpService.JSONDecode, HttpService, ok2 and result2 or "")
 
 			if ok3 and type(result3) == "table" then
@@ -8110,10 +8110,10 @@ Hub.CoinFarm.ApplyResume = function()
 	end
 
 	if type(isfile) == "function" and type(delfile) == "function" then
-		local ok, result = pcall(isfile, "Foxname_MM2/coin_farm_resume.json")
+		local ok, result = pcall(isfile, "tiktok_memetfaki2/coin_farm_resume.json")
 
 		if ok and result then
-			pcall(delfile, "Foxname_MM2/coin_farm_resume.json")
+			pcall(delfile, "tiktok_memetfaki2/coin_farm_resume.json")
 		end
 	end
 
@@ -8354,10 +8354,10 @@ do
 		local str = tostring(genv.FOXNAME_COIN_FARM_WEBHOOK or "")
 
 		if str == "" and type(isfile) == "function" and type(readfile) == "function" then
-			local ok, result = pcall(isfile, "Foxname_MM2/coin_farm_webhook.txt")
+			local ok, result = pcall(isfile, "tiktok_memetfaki2/coin_farm_webhook.txt")
 
 			if ok and result then
-				local ok2, result2 = pcall(readfile, "Foxname_MM2/coin_farm_webhook.txt")
+				local ok2, result2 = pcall(readfile, "tiktok_memetfaki2/coin_farm_webhook.txt")
 
 				if ok2 then
 					str = tostring(result2 or "")
@@ -8382,11 +8382,11 @@ do
 		end
 
 		if not pcall(function()
-			if not isfolder("Foxname_MM2") then
-				makefolder("Foxname_MM2")
+			if not isfolder("tiktok_memetfaki2") then
+				makefolder("tiktok_memetfaki2")
 			end
 
-			writefile("Foxname_MM2/coin_farm_webhook.txt", match)
+			writefile("tiktok_memetfaki2/coin_farm_webhook.txt", match)
 		end) then
 			return false, "Webhook could not be saved."
 		end
@@ -11504,12 +11504,12 @@ do
 
 		if ok and type(result) == "string" then
 			pcall(function()
-				if type(isfolder) == "function" and type(makefolder) == "function" and not isfolder("Foxname_MM2") then
-					makefolder("Foxname_MM2")
+				if type(isfolder) == "function" and type(makefolder) == "function" and not isfolder("tiktok_memetfaki2") then
+					makefolder("tiktok_memetfaki2")
 				end
 
 				if type(writefile) == "function" then
-					writefile("Foxname_MM2/coin_farm_resume.json", result)
+					writefile("tiktok_memetfaki2/coin_farm_resume.json", result)
 				end
 			end)
 		end
@@ -21414,7 +21414,7 @@ local function fn39()
 	end
 
 	local function fn52(arg)
-		local path = type(configManager) == "table" and type(configManager.Path) == "string" and configManager.Path or "WindUI/Foxname_MM2/config/"
+		local path = type(configManager) == "table" and type(configManager.Path) == "string" and configManager.Path or "WindUI/tiktok_memetfaki2/config/"
 
 		if not path:match("[/\\]$") then
 			path ..= "/"
@@ -21424,7 +21424,7 @@ local function fn39()
 	end
 
 	local function fn53()
-		local path = type(configManager) == "table" and type(configManager.Path) == "string" and configManager.Path or "WindUI/Foxname_MM2/config/"
+		local path = type(configManager) == "table" and type(configManager.Path) == "string" and configManager.Path or "WindUI/tiktok_memetfaki2/config/"
 
 		if not path:match("[/\\]$") then
 			path ..= "/"
