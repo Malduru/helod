@@ -310,7 +310,7 @@ do
 		local tbl4 = {
 			name = "HTTP requests",
 			ok = flag6,
-			features = { "Discord live information", "Compatibility report sending" },
+			features = { "TikTok profile link", "Compatibility report sending" },
 		}
 
 		local tbl5 = {
@@ -348,7 +348,7 @@ do
 		local tbl11 = {
 			name = "Clipboard",
 			ok = type(setclipboard) == "function",
-			features = { "Copy Discord invite and report" },
+			features = { "Copy TikTok profile link and report" },
 		}
 
 		local tbl12 = {
@@ -1066,12 +1066,12 @@ do
 	local color2 = Color3.fromHex
 
 	Window = WindUI:CreateWindow({
-		Title = fn19("Foxname - Murder Mystery 2", Color3.fromRGB(255, 64, 96), color(255, 186, 220)),
-		Author = "discord.gg/v8ZPq4y2nD",
-		Theme = "Rose",
-		Size = UDim2.fromOffset(520, 420),
+		Title = fn19("Memetfaki2 - Murder Mystery 2", Color3.fromHex("#8B7CFF"), color(115, 220, 255)),
+		Author = "https://www.tiktok.com/@memetfaki2",
+		Theme = "Lunar Abyss",
+		Size = UDim2.fromOffset(580, 460),
 		Folder = "Foxname_MM2",
-		SideBarWidth = 200,
+		SideBarWidth = 176,
 		Enabled = true,
 		Draggable = true,
 		OnlyMobile = false,
@@ -1081,13 +1081,13 @@ do
 		BackgroundImageTransparency = 0.6,
 		User = { Enabled = true, Anonymous = false },
 		OpenButton = {
-			Title = "Open Menu",
+			Title = "Basket Baby",
 			CornerRadius = UDim.new(1, 0),
 			StrokeThickness = 2,
 			Enabled = true,
 			Draggable = true,
 			OnlyMobile = false,
-			Color = ColorSequence.new(Color3.fromHex("#ff0000"), Color3.fromHex("#b50000"), color2("#ff2929")),
+			Color = ColorSequence.new(Color3.fromHex("#6255FF"), Color3.fromHex("#3D8BFF"), color2("#A58BFF")),
 		},
 	})
 
